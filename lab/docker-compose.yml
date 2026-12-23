@@ -1,0 +1,15 @@
+name: cad-lab
+services:
+  web:
+    build: .
+    image: cad-lab-web
+    stop_grace_period: 0s
+    cap_add: [SYS_PTRACE]
+    environment: { OPCACHE: "${OPCACHE:-1}", HARDEN: "${HARDEN:-}" }
+    ports: ["127.0.0.1:${PORT:-8099}:80"]
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: shop, POSTGRES_PASSWORD: lab-only-password, POSTGRES_DB: shop }
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    command: ["postgres","-c","log_statement=all","-c","log_connections=on","-c","log_line_prefix=%n|%p|%u|%r|"]

@@ -1,0 +1,14 @@
+{"ts": 1797958322.63419, "kind": "request", "pid": 24, "script": "/var/www/html/upload.php"}
+{"ts": 1797958322.637855, "kind": "read", "pid": 24, "path": "/var/www/html/upload.php"}
+{"ts": 1797958322.638846, "kind": "rename", "pid": 24, "src": "/tmp/phpW7CcTN", "path": "/var/www/html/uploads/a.txt"}
+{"ts": 1797958322.644186, "kind": "request", "pid": 23, "script": "/var/www/html/rename.php"}
+{"ts": 1797958322.646126, "kind": "read", "pid": 23, "path": "/var/www/html/rename.php"}
+{"ts": 1797958322.646974, "kind": "rename", "pid": 23, "src": "/var/www/html/uploads/a.txt", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958322.65314, "kind": "request", "pid": 22, "script": "/var/www/html/uploads/a.php"}
+{"ts": 1797958322.655481, "kind": "read", "pid": 22, "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958322.65656, "kind": "read", "pid": 22, "path": "/var/www/html/config.php"}
+{"ts": 1797958322.658063, "kind": "read", "pid": 22, "path": "/var/www/html/lib.php"}
+{"ts": 1797958322.658788, "kind": "read", "pid": 22, "path": "/var/www/html/config.php"}
+{"ts": 1797958322.663556, "kind": "db_socket", "pid": 22, "client": "172.20.0.3:52288"}
+{"ts": 1797958322.678, "kind": "db_query", "client": "172.20.0.3:52288", "user": "shop", "sql": "SELECT table_name FROM information_schema.tables WHERE table_schema='public'"}
+{"ts": 1797958322.685, "kind": "db_query", "client": "172.20.0.3:52288", "user": "shop", "sql": "SELECT * FROM customers"}

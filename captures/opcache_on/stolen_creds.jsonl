@@ -1,0 +1,4 @@
+{"ts": 1797958343.760459, "kind": "request", "pid": 23, "script": "/var/www/html/view.php"}
+{"ts": 1797958343.763827, "kind": "read", "pid": 23, "path": "/var/www/html/view.php"}
+{"ts": 1797958343.76601, "kind": "read", "pid": 23, "path": "/var/www/html/config.php"}
+{"ts": 1797958344.036, "kind": "db_query", "client": "172.19.0.2:54644", "user": "shop", "sql": "SELECT * FROM customers"}

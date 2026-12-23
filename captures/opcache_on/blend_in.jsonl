@@ -1,0 +1,7 @@
+{"ts": 1797958326.13405, "kind": "request", "pid": 21, "script": "/var/www/html/upload.php"}
+{"ts": 1797958326.136836, "kind": "read", "pid": 21, "path": "/var/www/html/upload.php"}
+{"ts": 1797958326.137825, "kind": "rename", "pid": 21, "src": "/tmp/phpDF5Bjr", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958326.142033, "kind": "request", "pid": 23, "script": "/var/www/html/uploads/a.php"}
+{"ts": 1797958326.143354, "kind": "read", "pid": 23, "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958326.146431, "kind": "db_socket", "pid": 23, "client": "172.19.0.3:58508"}
+{"ts": 1797958326.155, "kind": "db_query", "client": "172.19.0.3:58508", "user": "shop", "sql": "SELECT id, email FROM customers ORDER BY id LIMIT 20"}

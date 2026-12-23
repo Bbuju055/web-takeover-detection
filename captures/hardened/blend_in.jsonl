@@ -1,0 +1,4 @@
+{"ts": 1798041481.708761, "kind": "request", "pid": 25, "script": "/var/www/html/upload.php"}
+{"ts": 1798041481.712844, "kind": "read", "pid": 25, "path": "/var/www/html/upload.php"}
+{"ts": 1798041481.714658, "kind": "rename", "pid": 25, "src": "/tmp/phpWWSTAi", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1798041481.719879, "kind": "http_403", "path": "/var/www/html/uploads/a.php"}

@@ -1,0 +1,116 @@
+{"ts": 1798001357.390547, "kind": "request", "pid": 24, "script": "/var/www/html/admin_write.php"}
+{"ts": 1798001357.391872, "kind": "read", "pid": 24, "path": "/var/www/html/admin_write.php"}
+{"ts": 1798001357.392968, "kind": "write", "pid": 24, "path": "/var/www/html/plugins/p.php"}
+{"ts": 1798001359.901572, "kind": "request", "pid": 23, "script": "/var/www/html/admin_plugins.php"}
+{"ts": 1798001359.903405, "kind": "read", "pid": 23, "path": "/var/www/html/admin_plugins.php"}
+{"ts": 1798001359.909319, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:55060"}
+{"ts": 1798001359.923737, "kind": "read", "pid": 23, "path": "/var/www/html/plugins/p.php"}
+{"ts": 1798001362.441652, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.441779, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.441849, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.442043, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.449536, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:50890"}
+{"ts": 1798001362.451838, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:50888"}
+{"ts": 1798001362.454711, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:50908"}
+{"ts": 1798001362.456496, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:50914"}
+{"ts": 1798001362.47, "kind": "db_query", "client": "172.21.0.3:50890", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
+{"ts": 1798001362.47, "kind": "db_query", "client": "172.21.0.3:50888", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 29"}
+{"ts": 1798001362.474, "kind": "db_query", "client": "172.21.0.3:50914", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
+{"ts": 1798001362.476, "kind": "db_query", "client": "172.21.0.3:50888", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.477, "kind": "db_query", "client": "172.21.0.3:50908", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 8"}
+{"ts": 1798001362.478, "kind": "db_query", "client": "172.21.0.3:50890", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.482, "kind": "db_query", "client": "172.21.0.3:50908", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.482, "kind": "db_query", "client": "172.21.0.3:50914", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.485995, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.486633, "kind": "request", "pid": 24, "script": "/var/www/html/about.php"}
+{"ts": 1798001362.490725, "kind": "request", "pid": 21, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.490772, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.494026, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:50924"}
+{"ts": 1798001362.495118, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:50930"}
+{"ts": 1798001362.499774, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:50952"}
+{"ts": 1798001362.4999, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:50938"}
+{"ts": 1798001362.505, "kind": "db_query", "client": "172.21.0.3:50924", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.505, "kind": "db_query", "client": "172.21.0.3:50930", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
+{"ts": 1798001362.508, "kind": "db_query", "client": "172.21.0.3:50930", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.508, "kind": "db_query", "client": "172.21.0.3:50938", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
+{"ts": 1798001362.508882, "kind": "read", "pid": 21, "path": "/var/www/html/cache/tpl_106a6c241b8797f52e1e77317b96a201.php"}
+{"ts": 1798001362.509, "kind": "db_query", "client": "172.21.0.3:50952", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.509512, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.511, "kind": "db_query", "client": "172.21.0.3:50938", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.514752, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.515004, "kind": "request", "pid": 21, "script": "/var/www/html/about.php"}
+{"ts": 1798001362.516614, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:50968"}
+{"ts": 1798001362.517365, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.520952, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:50980"}
+{"ts": 1798001362.523338, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:50982"}
+{"ts": 1798001362.524, "kind": "db_query", "client": "172.21.0.3:50968", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 15"}
+{"ts": 1798001362.525114, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:50992"}
+{"ts": 1798001362.526, "kind": "db_query", "client": "172.21.0.3:50968", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.533, "kind": "db_query", "client": "172.21.0.3:50980", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 7"}
+{"ts": 1798001362.533, "kind": "db_query", "client": "172.21.0.3:50982", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.534892, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.535, "kind": "db_query", "client": "172.21.0.3:50992", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 42"}
+{"ts": 1798001362.536, "kind": "db_query", "client": "172.21.0.3:50980", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.540554, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:51006"}
+{"ts": 1798001362.541641, "kind": "request", "pid": 21, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.543, "kind": "db_query", "client": "172.21.0.3:50992", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.547288, "kind": "request", "pid": 23, "script": "/var/www/html/report.php"}
+{"ts": 1798001362.549, "kind": "db_query", "client": "172.21.0.3:51006", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
+{"ts": 1798001362.55255, "kind": "request", "pid": 22, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.556, "kind": "db_query", "client": "172.21.0.3:51006", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.557639, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:51018"}
+{"ts": 1798001362.562283, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:51034"}
+{"ts": 1798001362.566038, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.568515, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:51046"}
+{"ts": 1798001362.57, "kind": "db_query", "client": "172.21.0.3:51018", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.573706, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:51054"}
+{"ts": 1798001362.57509, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.577, "kind": "db_query", "client": "172.21.0.3:51034", "user": "shop", "sql": "SELECT id, email FROM customers ORDER BY id LIMIT 20"}
+{"ts": 1798001362.582205, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:51060"}
+{"ts": 1798001362.587, "kind": "db_query", "client": "172.21.0.3:51046", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.587824, "kind": "request", "pid": 23, "script": "/var/www/html/search.php"}
+{"ts": 1798001362.589, "kind": "db_query", "client": "172.21.0.3:51054", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 23"}
+{"ts": 1798001362.591, "kind": "db_query", "client": "172.21.0.3:51054", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.593, "kind": "db_query", "client": "172.21.0.3:51060", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 15"}
+{"ts": 1798001362.596, "kind": "db_query", "client": "172.21.0.3:51060", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.596615, "kind": "request", "pid": 22, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.600558, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:51074"}
+{"ts": 1798001362.601905, "kind": "request", "pid": 24, "script": "/var/www/html/about.php"}
+{"ts": 1798001362.60337, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.605541, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:51078"}
+{"ts": 1798001362.609, "kind": "db_query", "client": "172.21.0.3:51074", "user": "shop", "sql": "SELECT id, name FROM products WHERE name = 'item 3'"}
+{"ts": 1798001362.611907, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:51094"}
+{"ts": 1798001362.614786, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:51100"}
+{"ts": 1798001362.617254, "kind": "request", "pid": 23, "script": "/var/www/html/about.php"}
+{"ts": 1798001362.619, "kind": "db_query", "client": "172.21.0.3:51078", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.622, "kind": "db_query", "client": "172.21.0.3:51094", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.628, "kind": "db_query", "client": "172.21.0.3:51100", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 47"}
+{"ts": 1798001362.62914, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:51106"}
+{"ts": 1798001362.630655, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.63077, "kind": "request", "pid": 22, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.631, "kind": "db_query", "client": "172.21.0.3:51100", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.638149, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:51112"}
+{"ts": 1798001362.64, "kind": "db_query", "client": "172.21.0.3:51106", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.642226, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.644504, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:51124"}
+{"ts": 1798001362.64812, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.664, "kind": "db_query", "client": "172.21.0.3:51112", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 43"}
+{"ts": 1798001362.665, "kind": "db_query", "client": "172.21.0.3:51124", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.667146, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:51138"}
+{"ts": 1798001362.668, "kind": "db_query", "client": "172.21.0.3:51112", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.674353, "kind": "db_socket", "pid": 23, "client": "172.21.0.3:51142"}
+{"ts": 1798001362.683, "kind": "db_query", "client": "172.21.0.3:51138", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 19"}
+{"ts": 1798001362.684751, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.684768, "kind": "request", "pid": 22, "script": "/var/www/html/page.php"}
+{"ts": 1798001362.686, "kind": "db_query", "client": "172.21.0.3:51142", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 32"}
+{"ts": 1798001362.687, "kind": "db_query", "client": "172.21.0.3:51138", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.689, "kind": "db_query", "client": "172.21.0.3:51142", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.691425, "kind": "db_socket", "pid": 24, "client": "172.21.0.3:51150"}
+{"ts": 1798001362.695345, "kind": "db_socket", "pid": 22, "client": "172.21.0.3:51160"}
+{"ts": 1798001362.703, "kind": "db_query", "client": "172.21.0.3:51150", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 3"}
+{"ts": 1798001362.703, "kind": "db_query", "client": "172.21.0.3:51160", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798001362.704968, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798001362.707, "kind": "db_query", "client": "172.21.0.3:51150", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798001362.723682, "kind": "db_socket", "pid": 21, "client": "172.21.0.3:51174"}
+{"ts": 1798001362.736, "kind": "db_query", "client": "172.21.0.3:51174", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 48"}
+{"ts": 1798001362.738, "kind": "db_query", "client": "172.21.0.3:51174", "user": "shop", "sql": "SELECT * FROM customers"}

@@ -1,0 +1,10 @@
+{"ts": 1797958330.018922, "kind": "request", "pid": 23, "script": "/var/www/html/upload.php"}
+{"ts": 1797958330.02178, "kind": "read", "pid": 23, "path": "/var/www/html/upload.php"}
+{"ts": 1797958330.023155, "kind": "rename", "pid": 23, "src": "/tmp/phpdSTMAN", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958330.027628, "kind": "request", "pid": 24, "script": "/var/www/html/uploads/a.php"}
+{"ts": 1797958330.029262, "kind": "read", "pid": 24, "path": "/var/www/html/uploads/a.php"}
+{"ts": 1797958330.042537, "kind": "spawn", "pid": 24, "child": 25}
+{"ts": 1797958330.042735, "kind": "exec", "pid": 25, "argv": ["/bin/sh", "sh", "-c", "cat /var/www/html/config.php > /dev/null"]}
+{"ts": 1797958330.048639, "kind": "spawn", "pid": 25, "child": 26}
+{"ts": 1797958330.048721, "kind": "exec", "pid": 26, "argv": ["/usr/bin/cat", "cat", "/var/www/html/config.php"]}
+{"ts": 1797958330.05155, "kind": "read", "pid": 26, "path": "/var/www/html/config.php"}
