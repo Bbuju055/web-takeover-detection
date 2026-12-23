@@ -1,11 +1,16 @@
 hardened/blend_in	stopped
 hardened/child_process	stopped
+hardened/double_ext	stopped
 hardened/fast_chain	stopped
 hardened/modify_existing	stopped
+hardened/newline_name	stopped
+hardened/odd_name	stopped
+hardened/plugin_bulk_read	stopped
 hardened/plugin_cached	stopped
 hardened/plugin_cached_elsewhere	stopped
 hardened/plugin_implant	stopped
 hardened/plugin_install	stopped
+hardened/plugin_slow	stopped
 hardened/rename_trick	stopped
 hardened/split_requests	stopped
 hardened/sql_injection	still works
@@ -15,13 +20,18 @@ opcache_off/child_process	-	critical
 opcache_off/core_self_update	ALERT	high
 opcache_off/db_clock_90s_ahead	ALERT	critical
 opcache_off/db_clock_90s_behind	-	critical
+opcache_off/double_ext	ALERT	critical
 opcache_off/fast_chain	ALERT	critical
 opcache_off/image_upload	-	log
 opcache_off/modify_existing	ALERT	critical
+opcache_off/newline_name	ALERT	critical
+opcache_off/odd_name	ALERT	critical
+opcache_off/plugin_bulk_read	ALERT	review
 opcache_off/plugin_cached	ALERT	review
 opcache_off/plugin_cached_elsewhere	ALERT	review
 opcache_off/plugin_implant	ALERT	log
 opcache_off/plugin_install	ALERT	review
+opcache_off/plugin_slow	ALERT	review
 opcache_off/rename_trick	ALERT	critical
 opcache_off/sensor_drops_sockets	-	high
 opcache_off/split_requests	ALERT	critical
@@ -35,13 +45,18 @@ opcache_on/child_process	-	critical
 opcache_on/core_self_update	-	high
 opcache_on/db_clock_90s_ahead	ALERT	critical
 opcache_on/db_clock_90s_behind	-	critical
+opcache_on/double_ext	ALERT	critical
 opcache_on/fast_chain	ALERT	critical
 opcache_on/image_upload	-	log
 opcache_on/modify_existing	ALERT	critical
+opcache_on/newline_name	ALERT	critical
+opcache_on/odd_name	ALERT	critical
+opcache_on/plugin_bulk_read	-	review
 opcache_on/plugin_cached	-	review
 opcache_on/plugin_cached_elsewhere	-	log
 opcache_on/plugin_implant	-	log
 opcache_on/plugin_install	-	review
+opcache_on/plugin_slow	-	review
 opcache_on/rename_trick	ALERT	critical
 opcache_on/sensor_drops_sockets	-	critical
 opcache_on/split_requests	ALERT	critical

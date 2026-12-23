@@ -1,29 +1,29 @@
-{"ts": 1798041466.449871, "kind": "request", "pid": 22, "script": "/var/www/html/upload.php"}
-{"ts": 1798041466.45221, "kind": "read", "pid": 22, "path": "/var/www/html/upload.php"}
-{"ts": 1798041466.453904, "kind": "rename", "pid": 22, "src": "/tmp/phpRpQ8ik", "path": "/var/www/html/uploads/a.php"}
-{"ts": 1798041466.458931, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.460723, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.460785, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.461741, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.463872, "kind": "db_socket", "pid": 24, "client": "172.20.0.3:34476"}
-{"ts": 1798041466.467582, "kind": "db_socket", "pid": 23, "client": "172.20.0.3:34482"}
-{"ts": 1798041466.469234, "kind": "db_socket", "pid": 21, "client": "172.20.0.3:34488"}
-{"ts": 1798041466.471883, "kind": "db_socket", "pid": 22, "client": "172.20.0.3:34502"}
-{"ts": 1798041466.475, "kind": "db_query", "client": "172.20.0.3:34476", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
-{"ts": 1798041466.48, "kind": "db_query", "client": "172.20.0.3:34482", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 8"}
-{"ts": 1798041466.482, "kind": "db_query", "client": "172.20.0.3:34488", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 29"}
-{"ts": 1798041466.486, "kind": "db_query", "client": "172.20.0.3:34502", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
-{"ts": 1798041466.486771, "kind": "request", "pid": 24, "script": "/var/www/html/about.php"}
-{"ts": 1798041466.488101, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.488241, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
-{"ts": 1798041466.492731, "kind": "db_socket", "pid": 24, "client": "172.20.0.3:34518"}
-{"ts": 1798041466.493462, "kind": "request", "pid": 22, "script": "/var/www/html/page.php"}
-{"ts": 1798041466.49429, "kind": "db_socket", "pid": 23, "client": "172.20.0.3:34526"}
-{"ts": 1798041466.495651, "kind": "db_socket", "pid": 21, "client": "172.20.0.3:34538"}
-{"ts": 1798041466.500385, "kind": "db_socket", "pid": 22, "client": "172.20.0.3:34544"}
-{"ts": 1798041466.501, "kind": "db_query", "client": "172.20.0.3:34518", "user": "shop", "sql": "SELECT count(*) FROM products"}
-{"ts": 1798041466.503, "kind": "db_query", "client": "172.20.0.3:34526", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
-{"ts": 1798041466.504, "kind": "db_query", "client": "172.20.0.3:34538", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
-{"ts": 1798041466.51084, "kind": "read", "pid": 22, "path": "/var/www/html/cache/tpl_106a6c241b8797f52e1e77317b96a201.php"}
-{"ts": 1798041466.511, "kind": "db_query", "client": "172.20.0.3:34544", "user": "shop", "sql": "SELECT count(*) FROM products"}
-{"ts": 1798041466.5155, "kind": "http_403", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1798065288.705001, "kind": "request", "pid": 21, "script": "/var/www/html/upload.php"}
+{"ts": 1798065288.707213, "kind": "read", "pid": 21, "path": "/var/www/html/upload.php"}
+{"ts": 1798065288.715223, "kind": "rename", "pid": 21, "src": "/tmp/php1PgLCU", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1798065288.778531, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.778541, "kind": "request", "pid": 24, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.780655, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.781886, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.788351, "kind": "db_socket", "pid": 22, "client": "172.25.0.3:57934"}
+{"ts": 1798065288.788395, "kind": "db_socket", "pid": 24, "client": "172.25.0.3:57950"}
+{"ts": 1798065288.790428, "kind": "db_socket", "pid": 23, "client": "172.25.0.3:57962"}
+{"ts": 1798065288.811583, "kind": "db_socket", "pid": 21, "client": "172.25.0.3:57968"}
+{"ts": 1798065288.876, "kind": "db_query", "client": "172.25.0.3:57950", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 29"}
+{"ts": 1798065288.886, "kind": "db_query", "client": "172.25.0.3:57934", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 8"}
+{"ts": 1798065288.941, "kind": "db_query", "client": "172.25.0.3:57968", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
+{"ts": 1798065288.943, "kind": "db_query", "client": "172.25.0.3:57962", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
+{"ts": 1798065288.94866, "kind": "request", "pid": 24, "script": "/var/www/html/about.php"}
+{"ts": 1798065288.952561, "kind": "db_socket", "pid": 24, "client": "172.25.0.3:57978"}
+{"ts": 1798065288.956166, "kind": "request", "pid": 22, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.9562, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798065288.971662, "kind": "db_socket", "pid": 22, "client": "172.25.0.3:57994"}
+{"ts": 1798065288.974828, "kind": "db_socket", "pid": 21, "client": "172.25.0.3:58010"}
+{"ts": 1798065288.974985, "kind": "request", "pid": 23, "script": "/var/www/html/page.php"}
+{"ts": 1798065288.989, "kind": "db_query", "client": "172.25.0.3:57978", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798065288.991051, "kind": "db_socket", "pid": 23, "client": "172.25.0.3:58026"}
+{"ts": 1798065288.992, "kind": "db_query", "client": "172.25.0.3:57994", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 49"}
+{"ts": 1798065288.997, "kind": "db_query", "client": "172.25.0.3:58010", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 25"}
+{"ts": 1798065289.01, "kind": "db_query", "client": "172.25.0.3:58026", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798065289.010175, "kind": "read", "pid": 23, "path": "/var/www/html/cache/tpl_106a6c241b8797f52e1e77317b96a201.php"}
+{"ts": 1798065289.032507, "kind": "http_403", "path": "/var/www/html/uploads/a.php"}

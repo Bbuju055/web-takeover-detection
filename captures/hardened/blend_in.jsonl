@@ -1,4 +1,4 @@
-{"ts": 1798041481.708761, "kind": "request", "pid": 25, "script": "/var/www/html/upload.php"}
-{"ts": 1798041481.712844, "kind": "read", "pid": 25, "path": "/var/www/html/upload.php"}
-{"ts": 1798041481.714658, "kind": "rename", "pid": 25, "src": "/tmp/phpWWSTAi", "path": "/var/www/html/uploads/a.php"}
-{"ts": 1798041481.719879, "kind": "http_403", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1798065315.519179, "kind": "request", "pid": 22, "script": "/var/www/html/upload.php"}
+{"ts": 1798065315.520504, "kind": "read", "pid": 22, "path": "/var/www/html/upload.php"}
+{"ts": 1798065315.521152, "kind": "rename", "pid": 22, "src": "/tmp/phpHVjY4q", "path": "/var/www/html/uploads/a.php"}
+{"ts": 1798065315.523933, "kind": "http_403", "path": "/var/www/html/uploads/a.php"}

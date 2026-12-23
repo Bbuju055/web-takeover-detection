@@ -1,4 +1,4 @@
-{"ts": 1798041517.652377, "kind": "request", "pid": 25, "script": "/var/www/html/view.php"}
-{"ts": 1798041517.655241, "kind": "read", "pid": 25, "path": "/var/www/html/view.php"}
-{"ts": 1798041517.657909, "kind": "read", "pid": 25, "path": "/var/www/html/config.php"}
-{"ts": 1798041517.989, "kind": "db_query", "client": "172.20.0.2:51224", "user": "shop", "sql": "SELECT * FROM customers"}
+{"ts": 1798065321.811379, "kind": "request", "pid": 23, "script": "/var/www/html/view.php"}
+{"ts": 1798065321.813678, "kind": "read", "pid": 23, "path": "/var/www/html/view.php"}
+{"ts": 1798065321.81485, "kind": "read", "pid": 23, "path": "/var/www/html/config.php"}
+{"ts": 1798065322.039, "kind": "db_query", "client": "172.24.0.2:46678", "user": "shop", "sql": "SELECT * FROM customers"}

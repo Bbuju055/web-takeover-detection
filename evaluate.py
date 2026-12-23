@@ -3,7 +3,7 @@
 usage: python evaluate.py          compare with expected.tsv, exit 1 on any mismatch
        python evaluate.py -v       also print every alert
 """
-import json, pathlib, sys
+import json, pathlib, statistics, sys
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE / "detector"))
@@ -11,8 +11,9 @@ import naive
 from detect import Baseline, Detector
 
 BENIGN = ["image_upload", "template_cache", "plugin_install", "core_self_update"]
-ATTACK = ["fast_chain", "split_requests", "rename_trick", "blend_in", "child_process",
-          "modify_existing", "plugin_implant", "plugin_cached", "plugin_cached_elsewhere",
+ATTACK = ["fast_chain", "split_requests", "rename_trick", "odd_name", "double_ext", "newline_name",
+          "blend_in", "child_process", "modify_existing", "plugin_implant", "plugin_bulk_read",
+          "plugin_slow", "plugin_cached", "plugin_cached_elsewhere",
           "stolen_creds", "sql_injection"]
 
 
@@ -39,9 +40,10 @@ def outcome(name, events):
         return "insufficient evidence"
 
     targets = {"modify_existing": "about.php", "plugin_install": "plugins/avg.php",
-               "plugin_implant": "plugins/x.php", "plugin_cached": "plugins/p.php",
+               "plugin_implant": "plugins/x.php", "plugin_bulk_read": "plugins/x.php", "plugin_slow": "plugins/x.php", "plugin_cached": "plugins/p.php",
                "plugin_cached_elsewhere": "plugins/p.php"}
-    path = root + targets.get(name, "uploads/a.php")
+    uploads = {"odd_name": "a+b.php", "double_ext": "a.php.php", "newline_name": "a\nb.php"}
+    path = root + targets.get(name, "uploads/" + uploads.get(name, "a.php"))
     if path in written and path in requests | opened:
         return "still works"
     if name in targets:
@@ -68,8 +70,11 @@ def lead_time(alerts, chains):
         if a.level in ("high", "critical") and a.subject in chains:
             socket = chains[a.subject].stages.get("DB socket")
             if socket and socket[0] >= a.ts:
-                return f"{(socket[0] - a.ts) * 1000:.0f} ms"
-    return ""
+                return (socket[0] - a.ts) * 1000
+
+
+def score(names, caught):
+    return f"{sum(map(caught, names))} of {len(names)}"
 
 
 def stretch(events, seconds):
@@ -109,6 +114,7 @@ def main():
         print(f"\n{mode}: of normal requests, {base.config_read_rate:.0%} read config.php "
               f"and {base.db_rate:.0%} open a DB connection")
         print(f"  {'scenario':25}{'same PID':10}{'same service':14}{'this detector':15}first high to DB socket (replay)")
+        fired = {"same service": {}, "this detector": {}}
         for group, names in (("benign", BENIGN), ("attack", ATTACK), ("replayed attack", list(REPLAY))):
             print(f"  -- {group}")
             for n in names:
@@ -116,16 +122,26 @@ def main():
                 d = Detector(base); alerts = d.run(ev)
                 p, s = (("ALERT" if naive.detect(ev, by) else "-") for by in ("pid", "service"))
                 lead = lead_time(alerts, d.chains)
+                fired["same service"][n], fired["this detector"][n] = s == "ALERT", d.verdict != "log"
                 got = f"{s}\t{d.verdict}"   # same-PID depends on which worker answers, so it is shown, not tested
                 want = expected.pop(f"{mode}/{n}", None)
                 flag = "" if want == got else f"   MISMATCH, expected {want}"
                 bad += bool(flag)
                 gaps = f"  ({d.sensor_gaps} queries with no socket: sensor gap)" if d.sensor_gaps else ""
-                print(f"  {n:25}{p:10}{s:14}{d.verdict:15}{lead}{gaps}{flag}")
+                print(f"  {n:25}{p:10}{s:14}{d.verdict:15}{"" if lead is None else f"{lead:.0f} ms"}{gaps}{flag}")
                 if verbose:
                     for a in alerts:
                         print(f"      [{a.level}] {a.respond} | {a.subject}")
                         for x in a.evidence: print(f"          {x}")
+        for rule, hit in fired.items():
+            print(f"  {rule}: caught {score(ATTACK, hit.get)} attacks, {score(BENIGN, hit.get)} false alarms")
+        waits = []
+        for path in sorted((HERE / "captures/timing" / mode).glob("*.jsonl")):
+            d = Detector(base); waits.append(lead_time(d.run(load(f"timing/{mode}", path.stem)), d.chains))
+        if len(waits) != 10 or None in waits:
+            raise ValueError(f"{mode}: expected ten timing runs with a high alert before the DB socket")
+        print(f"  fast_chain, {len(waits)} fresh runs: {min(waits):.0f} to {max(waits):.0f} ms from first high "
+              f"to DB socket, median {statistics.median(waits):.0f} ms")
     blind = [f"{mode}/{n}" for mode in ("opcache_on", "opcache_off")
              for n in ATTACK + ["plugin_install"] if outcome(n, load(mode, n)) != "still works"]
     if blind:

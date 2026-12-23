@@ -1,6 +1,6 @@
-{"ts": 1798041487.925205, "kind": "request", "pid": 24, "script": "/var/www/html/admin_write.php"}
-{"ts": 1798041487.927824, "kind": "read", "pid": 24, "path": "/var/www/html/admin_write.php"}
-{"ts": 1798041487.933076, "kind": "write_failed", "path": "/var/www/html/about.php"}
-{"ts": 1798041490.445548, "kind": "request", "pid": 25, "script": "/var/www/html/about.php"}
-{"ts": 1798041490.457118, "kind": "db_socket", "pid": 25, "client": "172.20.0.3:38984"}
-{"ts": 1798041490.478, "kind": "db_query", "client": "172.20.0.3:38984", "user": "shop", "sql": "SELECT count(*) FROM products"}
+{"ts": 1798065284.541234, "kind": "request", "pid": 23, "script": "/var/www/html/admin_write.php"}
+{"ts": 1798065284.54679, "kind": "read", "pid": 23, "path": "/var/www/html/admin_write.php"}
+{"ts": 1798065284.551606, "kind": "write_failed", "path": "/var/www/html/about.php"}
+{"ts": 1798065287.061891, "kind": "request", "pid": 22, "script": "/var/www/html/about.php"}
+{"ts": 1798065287.072114, "kind": "db_socket", "pid": 22, "client": "172.24.0.3:60112"}
+{"ts": 1798065287.089, "kind": "db_query", "client": "172.24.0.3:60112", "user": "shop", "sql": "SELECT count(*) FROM products"}
