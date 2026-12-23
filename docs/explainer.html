@@ -175,8 +175,8 @@ svg text{font-family:system-ui,sans-serif;font-weight:700}
 </article>
 </div></div></section>
 <section class="band lesson"><div class="wrap">
-<blockquote>How long did I have to stop it? In one recording the site connected to the database <u>11 milliseconds</u> after the request. In the other it took 5.</blockquote>
-<div><p>That’s about a hundredth of a second, or less. Try saying “stop” that quickly.</p>
+<blockquote>How long did I have to stop it? I ran it twenty times. The site connected to the database <u>3 to 75 milliseconds</u> after the request.</blockquote>
+<div><p>Even the slowest was under a tenth of a second. Try saying “stop” that quickly.</p>
 <p>I replayed the recordings afterwards. I don’t know whether a live warning would even have arrived in time.</p></div>
 </div></section>
 <section class="band"><div class="wrap two">
@@ -187,8 +187,8 @@ svg text{font-family:system-ui,sans-serif;font-weight:700}
 </div>
 <div><h2>What changed in the lab?</h2>
 <p>I kept the upload tray open. I stopped visitors from running programs directly from it, and stopped the website from changing its own code.</p>
-<div class="out careful"><b>Five attempts to run uploaded files</b>The site refused every request.</div>
-<div class="out careful"><b>Four attempts to change the site’s code</b>The site couldn’t save the changes. I couldn’t install my harmless add-on that way either.</div>
+<div class="out careful"><b>Eight ways to run an uploaded file</b>The site refused every request.</div>
+<div class="out careful"><b>Six ways to change the site’s code</b>The site couldn’t save the changes. I couldn’t install my harmless add-on that way either.</div>
 <div class="out lazy"><b>Two other problems remained</b>Someone with a stolen password could still get in. Another test tricked the site into asking the database the wrong question.</div>
 </div></div></section>
 <section class="band words"><div class="wrap"><h2>What do the pictures mean?</h2>
@@ -198,7 +198,7 @@ svg text{font-family:system-ui,sans-serif;font-weight:700}
 <details><summary>The drawer is the database</summary><p>It holds records. A request for some of those records is called a query. Seeing a query in a log tells me what was asked for. It doesn’t tell me that anyone took the records away.</p></details>
 </div></section>
 </main>
-<footer class="band foot"><div class="wrap"><p>I ran these tests in a small lab with made-up customers. The story follows one of those tests, called <code>fast_chain</code>. The times come from two recordings of it.</p></div></footer>
+<footer class="band foot"><div class="wrap"><p>I ran these tests in a small lab with made-up customers. The story follows one of those tests, called <code>fast_chain</code>. The times come from twenty fresh runs of it.</p></div></footer>
 <script>
 const rules = document.querySelectorAll('input[name=rule]')
 const cards = document.querySelectorAll('article')
