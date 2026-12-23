@@ -1,29 +1,48 @@
-# Detecting a web app takeover that finishes in minutes
+# Can you detect a web shell before it reaches the database?
 
-> **Work in progress.** This is a learning project tested in a small lab, not a production rule.
+An attacker uploads a script to a web app, reads the database password from a config file and queries the database. I built a detector for that chain, attacked it, and then tested whether hardening the app works better.
 
-If you’re new to this, start with [The note in the photo pile](docs/explainer.html). Download the file and open it in a browser. Try both rules and see where the story changes.
+**It does.** The script usually connected to the database within 10 milliseconds of the first request that could raise an alert. Two configuration changes stopped every attack that relied on planting code.
 
-An attacker uploads a script to a web app, reads the database password from a config file, and queries the database. When that is automated, it can be over in seconds. This project asks how to detect the chain, how an attacker would get around the detection, and what should be fixed so the detection matters less.
-
-## What I found
-
-1. **The obvious rule depends on a cache setting.** "Script written, then config read, then database query, within 10 minutes" looks precise. With PHP's opcache off, every normal request reads the config and queries the database, so the rule fires on plugin installs and template caching. With opcache on, those false alarms go away, but it misses an attacker who loads the config the way the app does.
-2. **"Same process" is luck.** PHP-FPM spreads requests over a pool of workers. In the recordings, grouping by process catches the plain attack but misses the same steps when a rename or an edited page puts them on different workers.
-3. **Speed should set the response, not decide whether to alert.** Any time window can be waited out. This detector remembers the written file for 30 days and uses speed only to choose how to respond.
-4. **There was very little time to act.** In `fast_chain`, the first request for the uploaded script raises `high`. The script connected to the database 5 ms later with opcache on and 11 ms later with it off. I replayed the logs afterwards, so I don't know when a live alert would have arrived.
-5. **Opcache hid plugins from this detector too.** Once PHP has cached a new plugin file, it stops opening it, so the detector lost track of what the plugin did. It now remembers which page loaded the plugin and keeps watching that page. A plugin that loads on one page and acts on another is still missed. Both were recorded in the lab (`plugin_cached`, `plugin_cached_elsewhere`).
+> **Scope:** tested on PHP-FPM and Postgres with recorded lab traffic. Not tuned for production.
 
 ## Results
 
-| Recording | Attacks that raised a ticket or page | False alarms |
+| | Simple rule | This detector |
 |---|---|---|
-| Opcache on | 8 of 11 | 2 of 4 |
-| Opcache off | 9 of 11 | 2 of 4 |
+| Attacks caught, opcache on | 7 of 16 | **13 of 16** |
+| Attacks caught, opcache off | 13 of 16 | **14 of 16** |
+| False alarms, opcache on | **0 of 4** | 2 of 4 |
+| False alarms, opcache off | 3 of 4 | **2 of 4** |
 
-A plugin install raised a ticket. A self-update would have paged someone. Four harmless scenarios can't tell me how often that would happen on a real site.
+The simple rule is "script written, then config read, then database query, within 10 minutes", across the whole web service. "Caught" means a ticket or a page. My two false alarms are a plugin install, which raises a ticket, and a self-update, which pages someone. Four harmless scenarios can't tell me how often that would happen on a real site.
 
-I also made the app's code read-only to the web user and had nginx refuse direct PHP requests in the upload, cache and plugin folders. That stopped all nine file attacks. I couldn't install a harmless plugin from the admin page either. The stolen password and SQL injection still worked.
+| After hardening | Result |
+|---|---|
+| 14 attacks that plant or change code | All stopped |
+| Stolen password, SQL injection | Still work |
+| Installing a plugin from the admin page | Stops working too |
+
+## What I found
+
+1. **There is almost no time to respond.** I ran the plain attack ten times in each mode. The script connected to the database 3 to 11 ms after the first `high` alert with opcache on (median 5), and 5 to 75 ms after it with opcache off (median 8). These are gaps in the recordings. A live alert would arrive later still.
+2. **The simple rule depends on a cache setting.** With PHP's opcache off, every normal request reads the config and queries the database, so plugin installs and template caching set it off. With opcache on, those false alarms go away and so do six of the attacks it caught.
+3. **"Same process" is luck.** PHP-FPM spreads requests over a pool of workers. Grouping by process misses the same steps when they land on different workers. This detector follows the written file instead.
+4. **Speed should set the response, not decide whether to alert.** Any time window can be waited out. The detector remembers a written file for 30 days and uses speed only to choose the response.
+5. **Opcache hides plugins.** Once PHP has cached a plugin it stops opening the file. The detector remembers which page loaded it and keeps watching that page. A plugin that loads on one page and acts on another is still missed.
+
+## Attacking my own work
+
+I went back over the finished detector and hardening looking for ways through. These worked, and each is now fixed and has a test:
+
+| Attack | What it did | Fix |
+|---|---|---|
+| Name the upload `a+b.php` or `a.php.php` | Cut a `critical` to a ticket. The log parser misread the name | Read the name by its length in the FastCGI data, so any character is safe |
+| Put a newline in the name | **Got past the nginx rule and ran.** `.` doesn't match a newline in the regex | Match the folder first, then the extension |
+| Reuse the app's own query with `LIMIT 1000000` | No alert. I had stripped out every number | Keep row limits when comparing queries |
+| Sleep for two minutes before the query | No alert, only a sensor gap | A request that ran a new script no longer expires while its worker is busy |
+
+What still gets through is in the [design decisions](docs/design-decisions.md#attacking-the-detector).
 
 ## Run it
 
@@ -45,6 +64,13 @@ To record the telemetry again you need Docker. Run these from the project folder
 python lab/capture.py opcache_on
 python lab/capture.py opcache_off
 python lab/capture.py hardened
+```
+
+The timing runs are separate. Run them one mode at a time, because a busy machine skews them.
+
+```
+python lab/capture.py opcache_on timing
+python lab/capture.py opcache_off timing
 ```
 
 To record only some scenarios, add their names, for example `python lab/capture.py opcache_on plugin_cached`.
@@ -76,6 +102,10 @@ Postgres log ──┘                 └─ detect.py ─┘
 | `critical` | A directly requested new script also read the credentials or ran an unusual query | Isolate the app and rotate the database password |
 
 For the trade-offs and the cases I missed, see the [design decisions](docs/design-decisions.md).
+
+## New to web security?
+
+[The note in the photo pile](docs/explainer.html) tells the same story with pictures. Download the file and open it in a browser.
 
 ## Next
 
