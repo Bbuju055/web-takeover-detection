@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The note in the photo pile</title>
+<meta name="description" content="An illustrated guide to how a website can mistake an uploaded file for instructions.">
+<noscript><style>fieldset{display:none}</style></noscript>
+<style>
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1714);
+  --ink:light-dark(#14201c,#eef3f0);
+  --soft:light-dark(#4a5a54,#a9b9b2);
+  --green:#0f3d33; --green2:light-dark(#e3efe9,#16302a);
+  --note:#ffe066; --noteInk:#2b2400;
+  --red:#e8442e; --card:light-dark(#f5f8f6,#13221e); --line:light-dark(#d9e3de,#24392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}
+
+/* hero */
+.hero{background:var(--green);color:#f1f7f3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#cfe2d8;font-size:18px}
+.hero .lede{font-size:21px;color:#fff;margin-top:16px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.panel .num{font-weight:800;color:var(--soft);font-size:15px}
+.panel svg{width:100%;height:120px;display:block}
+.sticky{background:var(--note);color:var(--noteInk);padding:12px 14px;border-radius:3px;transform:rotate(-1.2deg);box-shadow:0 3px 0 rgba(0,0,0,.12);font-weight:600;font-size:16px}
+.out{border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.4}
+.out b{display:block;font-size:14px;margin-bottom:2px}
+.lazy{background:light-dark(#fde6e2,#3a1a15);color:light-dark(#7a1d10,#ffc9bf)}
+.careful{background:var(--green2);color:light-dark(#0f3d33,#cfeee0)}
+.tag{font-size:14px;color:var(--soft);margin-top:auto}
+
+/* lesson */
+.lesson{background:var(--note);color:var(--noteInk)}
+.lesson .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lesson blockquote{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.12}
+.lesson p{font-size:18px}
+@media(max-width:760px){.lesson .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* caveat + test */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px)}
+.foot{background:var(--green);color:#cfe2d8;font-size:15px}
+.foot p{margin:0}
+@media(prefers-reduced-motion:no-preference){.sticky{transition:transform .2s}.sticky:hover{transform:rotate(0)}}
+
+.two .out{margin-top:10px}
+.words{background:var(--card)}
+.grid{margin-top:20px}
+@media(max-width:430px){label{width:100%}}
+
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1160px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+fieldset{margin:20px 0;border:0;padding:0}
+legend{font-weight:700;margin-bottom:10px}
+label{display:inline-flex;gap:9px;align-items:center;cursor:pointer;padding:10px 15px;border:2px solid var(--soft);border-radius:8px;margin:0 6px 8px 0;font-weight:700}
+input{width:18px;height:18px;accent-color:#0f3d33;margin:0}
+label:has(:checked){background:#ffe066;color:#2b2400;border-color:#c9a227}
+label:focus-within,summary:focus-visible{outline:3px solid #508df8;outline-offset:4px}
+.panel .out{margin-top:auto}
+.panel h3{font-size:23px}
+summary{cursor:pointer;font-weight:700;padding-block:12px}
+details{border-bottom:1px solid var(--line)}
+#answer{font-weight:650;max-width:80ch;margin-bottom:24px}
+.foot p{max-width:82ch}
+svg text{font-family:system-ui,sans-serif;font-weight:700}
+@media print{.grid{grid-template-columns:1fr 1fr}.panel{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Who put that note in the photo pile?</h1>
+<p class="lede">Imagine you run a photo shop. Anyone can drop off pictures to print.</p>
+<p>One morning, between a family portrait and a picture of a cat, there’s a handwritten note asking for the customer list.</p>
+<p>Would you follow it just because it was in the tray?</p>
+</div>
+<svg viewBox="0 0 560 380" role="img" aria-label="At a photo shop, a customer slips a yellow note between two photos. A clerk stands behind the counter beside a drawer of customer records.">
+<rect width="560" height="380" rx="18" fill="#164c40"/>
+<path d="M0 295H560V364Q560 380 544 380H16Q0 380 0 364Z" fill="#0b3129"/>
+<rect x="30" y="26" width="225" height="66" rx="9" fill="#0f3d33"/>
+<text x="142" y="67" fill="#fff4c2" font-size="25" text-anchor="middle" letter-spacing="2">PHOTO SHOP</text>
+<path d="M280 28Q410 74 549 27" stroke="#aaceb9" stroke-width="2" fill="none"/>
+<defs>
+<g id="photo"><rect width="65" height="73" rx="2" fill="#fff"/><path fill="#9bdbf5" d="M5 5h55v53H5z"/><circle cx="45" cy="18" r="8" fill="#ffdf63"/><path d="M5 46L23 21 42 48 51 38 60 48V58H5Z" fill="#308979"/></g>
+<g id="cat"><rect width="65" height="73" rx="2" fill="#fff"/><path fill="#ffd5ba" d="M5 5h55v53H5z"/><path d="M12 58V16L24 27Q32 24 40 27L53 16V58Z" fill="#33333c"/><path stroke="#fff" stroke-width="3" d="M23 37v6M42 37v6"/><path d="M29 47h7l-3 4z" fill="#ffb089"/></g>
+</defs>
+<use href="#photo" transform="translate(310 39) rotate(12)"/><use href="#cat" transform="translate(395 52) rotate(-3)"/><use href="#photo" transform="translate(469 45) rotate(-10)"/>
+<path stroke="#dba669" stroke-width="7" d="M339 35v20M427 39v20M500 28v20"/>
+<rect x="32" y="140" width="115" height="158" rx="5" fill="#88bca9"/>
+<path d="M37 146H142V217H37ZM37 222H142V292H37Z" fill="#316d60"/>
+<rect x="47" y="157" width="85" height="22" rx="3" fill="#fff5d6"/>
+<text x="89" y="172" font-size="12" text-anchor="middle" fill="#183c33">Customers</text>
+<path d="M75 193h30M75 252h30" stroke="#afdfce" stroke-width="6" stroke-linecap="round"/>
+<circle cx="194" cy="132" r="20" fill="#231d1a"/>
+<circle cx="216" cy="162" r="37" fill="#2d221f"/>
+<circle cx="220" cy="169" r="30" fill="#b77751"/>
+<path d="M187 167q13-41 47-27l18 17q-26 4-36-9-8 16-29 19" fill="#2d221f"/>
+<path d="M222 169v3m17-3v3" stroke="#211c18" stroke-width="4" stroke-linecap="round"/>
+<path d="M225 185q7-5 12 0" fill="none" stroke="#592c25" stroke-width="2"/>
+<path d="M163 276V250Q163 203 217 203T270 250V276" fill="#ffbd89"/>
+<path d="M189 211v63h54v-63m-53 12h52" stroke="#19564c" stroke-width="10" fill="#19564c"/>
+<rect x="198" y="235" width="34" height="13" rx="2" fill="white"/>
+<rect x="18" y="270" width="380" height="89" rx="6" fill="#d9a066"/>
+<path fill="#f6ca95" d="M14 266h388v15H14z"/><path fill="#a67545" d="M18 347h380v12H18z"/>
+<ellipse cx="472" cy="359" rx="71" ry="9" fill="#06231d"/>
+<path d="M415 356v-93q0-46 54-46t54 46v93" fill="#3d7cf0"/>
+<circle cx="465" cy="181" r="33" fill="#f4c8a6"/>
+<path d="M431 177q-2-36 32-36 40 0 39 52l-18 6-6-26-17-9z" fill="#452d26"/>
+<circle cx="444" cy="183" r="2.5" fill="#34241b"/>
+<path d="M443 253Q408 243 376 218" stroke="#3d7cf0" stroke-width="28" stroke-linecap="round" fill="none"/>
+<path d="M382 219L349 206" stroke="#f4c8a6" stroke-width="16" stroke-linecap="round"/>
+<use href="#photo" transform="translate(247 206) rotate(-15) scale(.86)"/>
+<use href="#cat" transform="translate(327 201) rotate(12) scale(.88)"/>
+<g transform="translate(284 192) rotate(-6)"><rect width="66" height="68" fill="#ffe066"/><path d="M10 15h45M10 25h37M10 35h42M10 45h27" stroke="#925117" stroke-width="3"/></g>
+<path d="M235 241h153l-8 25H243Z" fill="#984b33"/>
+<text x="311" y="259" font-size="15" text-anchor="middle" fill="white">DROP OFF</text>
+</svg>
+</div>
+</header>
+<main>
+<section class="band"><div class="wrap">
+<h2>Follow the note</h2>
+<p>My test website made the mistake the shopkeeper would spot. It could take in a file from a visitor and then run it as a set of instructions.</p>
+<fieldset><legend>Which rule should the shop use?</legend>
+<label><input type="radio" name="rule" value="before" checked>Follow notes in the tray</label>
+<label><input type="radio" name="rule" value="after">Print photos only</label></fieldset>
+<p id="answer" role="status">The clerk follows the note all the way to the customer records.</p>
+<div class="grid">
+<article class="panel">
+<div class="num">1 / Drop off</div><h3>A file arrives</h3>
+<svg viewBox="0 0 240 120" aria-hidden="true"><use href="#cat" transform="translate(80 25) rotate(-10)"/><g transform="translate(117 14) rotate(10)"><rect width="59" height="74" fill="#ffe066"/><path d="M9 16h42M9 28h36M9 40h39" stroke="#906823" stroke-width="4"/></g><path d="M40 76H200L189 105H51Z" fill="#b16a43"/></svg>
+<div class="sticky">“Here are my photos.”</div>
+<p>The shop needs a place for people to leave pictures. A website might let you upload a profile photo.</p>
+<div class="out careful"><b>Accepted</b>The file goes in the tray.</div>
+</article>
+<article class="panel">
+<div class="num">2 / Instructions</div><h3>Someone asks for it</h3>
+<svg viewBox="0 0 240 120" aria-hidden="true"><g transform="translate(67 18) rotate(-5)"><rect width="92" height="90" fill="#ffe066"/><path d="M13 18h64M13 31h53M13 44h59M13 57h36" stroke="#926824" stroke-width="5"/></g><circle cx="156" cy="61" r="26" stroke="#3986de" stroke-width="8" fill="#a7e8ff" fill-opacity=".4"/><path d="M174 80l23 23" stroke="#3986de" stroke-width="12" stroke-linecap="round"/></svg>
+<div class="sticky">“Do what’s on that note.”</div>
+<p>Someone asks the site to run the file. This is the first sign that would have sounded the alarm in my test.</p>
+<div class="out lazy"><b>Followed</b>The clerk treats the note as an order.</div>
+</article>
+<article class="panel">
+<div class="num">3 / Access</div><h3>The shop has a key</h3>
+<svg viewBox="0 0 240 120" aria-hidden="true"><g transform="rotate(-20 120 60)" fill="#e7b42f"><circle cx="68" cy="60" r="30" stroke="#e7b42f" stroke-width="15" fill="none"/><path d="M98 50h111v41h-17V70h-16v15h-17V70H98Z"/></g></svg>
+<div class="sticky">“Get the drawer key.”</div>
+<p>The shop needs the key for everyday orders. The website keeps a password so it can look up customer records.</p>
+<div class="out lazy"><b>Key found</b>The clerk uses the shop’s own key.</div>
+</article>
+<article class="panel">
+<div class="num">4 / Records</div><h3>The drawer opens</h3>
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect x="52" y="9" width="136" height="98" rx="6" fill="#5a9184"/><rect x="61" y="18" width="118" height="80" fill="#123d34"/><path d="M45 70l16-35h118l16 35v28H45z" fill="#83bcae"/><g fill="#fff5d5"><rect x="70" y="24" width="99" height="48" rx="4"/><rect x="60" y="43" width="117" height="51" rx="4" stroke="#cca975" stroke-width="2"/></g><path stroke="#a58553" stroke-width="4" d="M82 34h38M73 56h52"/><rect x="42" y="66" width="156" height="45" rx="4" fill="#307566"/><rect x="97" y="80" width="46" height="10" rx="4" fill="#bcdfd5"/></svg>
+<div class="sticky">“Look up all the customers.”</div>
+<p>The website asks its database for the customer list. I used made-up records and checked what the website asked for.</p>
+<div class="out lazy"><b>Request made</b>The clerk looks up the records.</div>
+</article>
+</div></div></section>
+<section class="band lesson"><div class="wrap">
+<blockquote>How long did I have to stop it? In one recording the site connected to the database <u>11 milliseconds</u> after the request. In the other it took 5.</blockquote>
+<div><p>That’s about a hundredth of a second, or less. Try saying “stop” that quickly.</p>
+<p>I replayed the recordings afterwards. I don’t know whether a live warning would even have arrived in time.</p></div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Why not ring the alarm every time?</h2>
+<p>I tried watching for three things together. A new file appeared, the site read its password and it asked the database a question.</p>
+<p>Then I installed a harmless add-on. It did all three too.</p>
+<p>So I started following the file. Who asked for it? Did the site run it? What did it do next? That still gave me false alarms, but now I could see which file had set them off.</p>
+</div>
+<div><h2>What changed in the lab?</h2>
+<p>I kept the upload tray open. I stopped visitors from running programs directly from it, and stopped the website from changing its own code.</p>
+<div class="out careful"><b>Five attempts to run uploaded files</b>The site refused every request.</div>
+<div class="out careful"><b>Four attempts to change the site’s code</b>The site couldn’t save the changes. I couldn’t install my harmless add-on that way either.</div>
+<div class="out lazy"><b>Two other problems remained</b>Someone with a stolen password could still get in. Another test tricked the site into asking the database the wrong question.</div>
+</div></div></section>
+<section class="band words"><div class="wrap"><h2>What do the pictures mean?</h2>
+<details><summary>The tray is the upload folder</summary><p>It’s where the website saves files people send it. A photo can stay there without the site treating it as a program.</p></details>
+<details><summary>The note is a script</summary><p>A script is a file of instructions. My lab used a programming language called PHP. The test script could only do a few fixed things.</p></details>
+<details><summary>The key is a database password</summary><p>The site keeps its password in a settings file so it can connect to its database. Opening that file can be part of an ordinary visit.</p></details>
+<details><summary>The drawer is the database</summary><p>It holds records. A request for some of those records is called a query. Seeing a query in a log tells me what was asked for. It doesn’t tell me that anyone took the records away.</p></details>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap"><p>I ran these tests in a small lab with made-up customers. The story follows one of those tests, called <code>fast_chain</code>. The times come from two recordings of it.</p></div></footer>
+<script>
+const rules = document.querySelectorAll('input[name=rule]')
+const cards = document.querySelectorAll('article')
+const original = Array.from(cards, card => card.querySelector('.out').innerHTML)
+const story = Array.from(cards, card => card.querySelector('p').textContent)
+const saferStory = [
+  story[0],
+  'The site refuses to run instructions from the upload folder. The file is still there. The request stops here.',
+  'The site still needs its password for ordinary visits. This file never gets a chance to read it.',
+  'The site never asks for the customer list on behalf of this file. I checked that the request was refused.'
+]
+const stopped = [original[0], '<b>Stopped here</b>The clerk prints pictures and ignores the note.', '<b>Key stays put</b>The clerk has no reason to fetch it.', '<b>Drawer stays shut</b>The list stays in the drawer.']
+const statusLine = document.getElementById('answer')
+const first = statusLine.textContent
+function showRule() {
+  const safe = rules[1].checked
+  statusLine.textContent = safe ? 'The shop still accepts photos. This time the clerk stops at step 2. The key stays put and the drawer stays shut.' : first
+  cards.forEach((card,i) => {
+    card.querySelector('p').textContent = safe ? saferStory[i] : story[i]
+    const result = card.querySelector('.out')
+    result.className = 'out ' + (safe || !i ? 'careful' : 'lazy')
+    result.innerHTML = safe ? stopped[i] : original[i]
+  })
+  cards[3].querySelector('h3').textContent = safe ? 'The drawer stays shut' : 'The drawer opens'
+}
+rules.forEach(rule => rule.addEventListener('change',showRule))
+showRule()
+</script>
+</body>
+</html>

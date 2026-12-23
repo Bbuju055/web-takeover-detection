@@ -2,6 +2,8 @@
 
 > **Work in progress.** This is a learning project tested in a small lab, not a production rule.
 
+If you’re new to this, start with [The note in the photo pile](docs/explainer.html). Download the file and open it in a browser. Try both rules and see where the story changes.
+
 An attacker uploads a script to a web app, reads the database password from a config file, and queries the database. When that is automated, it can be over in seconds. This project asks how to detect the chain, how an attacker would get around the detection, and what should be fixed so the detection matters less.
 
 ## What I found
