@@ -17,11 +17,14 @@ COMPRESSED = 600            # seconds from file write to latest stage
 MEMORY = 30 * 86400         # how long a written script stays suspect
 HISTORY = 1000             # recent alerts to keep for display
 DB_HOLD = 120               # wait this long for a DB client's socket (clock skew)
+NUMBER = re.compile(r"\b(?:limit|first|next)\s+\d+\b|\b\d+\b")
 
 
 def fingerprint(sql):
     sql = re.sub(r"'(?:[^']|'')*'", "?", sql.lower())
-    return re.sub(r"\s+", " ", re.sub(r"\b\d+\b", "?", sql)).strip()
+    # Keep row limits: LIMIT 20 and LIMIT 1000000 are not the same request for data.
+    sql = NUMBER.sub(lambda m: "?" if m[0].isdigit() else m[0], sql)
+    return re.sub(r"\s+", " ", sql).strip()
 
 
 @dataclass
@@ -62,6 +65,7 @@ class Request:
     script: str
     started: float
     chains: list = field(default_factory=list)      # written scripts this request ran, or may have
+    ended: float | None = None                      # when its worker took the next request
 
 
 @dataclass
@@ -100,8 +104,18 @@ class Detector:
     # -- helpers ----------------------------------------------------------
     def request_of(self, pid):
         r = self.parent.get(pid) or self.requests.get(pid)
-        if r and self.now - r.started <= DB_HOLD:
+        if r and self.tracked(r):
             return r
+
+    def tracked(self, r):
+        """A script can sleep for as long as it likes, so a request that ran one has no time limit."""
+        return self.now - r.started <= DB_HOLD or any(self.live(c.path, self.now) is c for c in r.chains)
+
+    def usable(self, socket):
+        r, opened = socket
+        if r and r.chains and self.tracked(r):
+            opened = max(opened, self.now if r.ended is None else r.ended)
+        return self.now - opened <= DB_HOLD
 
     def alert(self, a):
         self.alerts.append(a)
@@ -136,8 +150,19 @@ class Detector:
         getattr(self, "on_" + kind, lambda e: None)(e)
 
     def on_write(self, e):
-        if e["path"].endswith(SCRIPT_EXT):
-            self.chains[e["path"]] = Chain(e["path"], e["ts"])
+        if not e["path"].endswith(SCRIPT_EXT):
+            return
+        old = self.chains.get(e["path"])
+        new = self.chains[e["path"]] = Chain(e["path"], e["ts"])
+        if not old:
+            return
+        # A script can rewrite its own file. Requests already running it stay linked to it.
+        for r in {id(r): r for r in (*self.requests.values(), *self.parent.values())}.values():
+            if old in r.chains and r.ended is None:
+                r.chains[r.chains.index(old)] = new
+                direct = r.script == new.path
+                self.stage(new, "requested directly" if direct else "included by app", e["ts"],
+                           r.script if direct else f"via {r.script}")
     on_rename = on_write
 
     def live(self, path, ts):
@@ -148,6 +173,8 @@ class Detector:
 
     def on_request(self, e):
         self.parent.pop(e["pid"], None)
+        if e["pid"] in self.requests:
+            self.requests[e["pid"]].ended = e["ts"]
         r = self.requests[e["pid"]] = Request(e["script"], e["ts"])
         # Once opcache holds a file PHP stops opening it, so assume the page still includes it.
         r.chains = [c for p in self.included.get(e["script"], ()) if (c := self.live(p, e["ts"]))]
@@ -175,6 +202,8 @@ class Detector:
 
     def on_spawn(self, e):
         r = self.request_of(e["pid"])
+        self.requests.pop(e["child"], None)         # PIDs get reused
+        self.parent.pop(e["child"], None)
         if r:
             self.parent[e["child"]] = r
 
@@ -190,7 +219,7 @@ class Detector:
         if e["user"] not in self.b.accounts:
             return
         socket = self.sockets.get(e["client"])
-        if not socket or self.now - socket[1] > DB_HOLD:
+        if not socket or not self.usable(socket):
             self.waiting.append(e)
             return
         r, connected = socket
@@ -217,9 +246,9 @@ class Detector:
                     del self.included[page]
             for table in (self.requests, self.parent):
                 for pid, r in list(table.items()):
-                    if now - r.started > DB_HOLD:
+                    if not self.tracked(r):
                         del table[pid]
-            self.sockets = {k: v for k, v in self.sockets.items() if now - v[1] <= DB_HOLD}
+            self.sockets = {k: v for k, v in self.sockets.items() if self.usable(v)}
             self.reported = {ip: t for ip, t in self.reported.items() if now - t <= DB_HOLD}
         late = [q for q in self.waiting if now - q["ts"] > DB_HOLD]
         self.waiting = [q for q in self.waiting if now - q["ts"] <= DB_HOLD]

@@ -1,0 +1,6 @@
+{"ts": 1798065299.938115, "kind": "request", "pid": 24, "script": "/var/www/html/admin_write.php"}
+{"ts": 1798065299.940499, "kind": "read", "pid": 24, "path": "/var/www/html/admin_write.php"}
+{"ts": 1798065299.9433742, "kind": "write_failed", "path": "/var/www/html/plugins/x.php"}
+{"ts": 1798065299.94779, "kind": "request", "pid": 23, "script": "/var/www/html/index.php"}
+{"ts": 1798065299.950988, "kind": "db_socket", "pid": 23, "client": "172.24.0.3:59340"}
+{"ts": 1798065299.96, "kind": "db_query", "client": "172.24.0.3:59340", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 1"}

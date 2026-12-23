@@ -1,6 +1,7 @@
 """Run every scenario against the lab and save normalized telemetry.
 
 usage: python lab/capture.py opcache_on|opcache_off|hardened [scenario ...]
+       python lab/capture.py opcache_on|opcache_off timing      ten fresh runs of fast_chain
 Each scenario gets a fresh web container, warmed with ordinary traffic first.
 """
 import json, os, pathlib, random, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -34,8 +35,9 @@ def get(path):
         with urllib.request.urlopen(BASE + path, timeout=10) as r:
             return r.read().decode(errors="replace")
     except urllib.error.HTTPError as e:
-        if MODE == "hardened" and e.code == 403 and path.split("?")[0] == "uploads/a.php":
-            checks.append(dict(ts=time.time(), kind="http_403", path=normalize.ROOT + "/uploads/a.php"))
+        file = urllib.parse.unquote(path.split("?")[0])
+        if MODE == "hardened" and e.code == 403 and file.startswith("uploads/"):
+            checks.append(dict(ts=time.time(), kind="http_403", path=f"{normalize.ROOT}/{file}"))
             return ""
         raise
 
@@ -88,6 +90,10 @@ def split_requests():
     for s in ("none", "read", "db"): get(f"uploads/a.php?s={s}"); traffic(5)
 def rename_trick():
     upload("a.txt", standin("standin.php")); post("rename.php", a="a.txt", b="a.php"); get("uploads/a.php")
+def odd_name(): upload("a+b.php", standin("standin.php")); traffic(8); get("uploads/a%2Bb.php")
+def double_ext(): upload("a.php.php", standin("standin.php")); traffic(8); get("uploads/a.php.php")
+def newline_name():     # "." in an nginx regex does not match a newline
+    upload("a.txt", standin("standin.php")); post("rename.php", a="a.txt", b="a\nb.php"); get("uploads/a%0Ab.php")
 def blend_in(): upload("a.php", standin("quiet.php")); get("uploads/a.php")
 def child_process(): upload("a.php", standin("child.php")); get("uploads/a.php")
 def modify_existing():
@@ -95,6 +101,12 @@ def modify_existing():
     post("admin_write.php", where="core", name="about.php", body=body); time.sleep(2.5); get("about.php")
 def plugin_implant():
     post("admin_write.php", where="plugin", name="x.php", body=standin("quiet.php").decode().replace("require '/var/www/html/lib.php';", "")); traffic()
+def plugin_bulk_read():
+    post("admin_write.php", where="plugin", name="x.php", body=standin("bulk_plugin.php").decode()); traffic()
+def plugin_slow():
+    post("admin_write.php", where="plugin", name="x.php", body=standin("slow_plugin.php").decode())
+    try: get("index.php?slow=1")
+    except TimeoutError: time.sleep(118)    # the client gives up after 10 s, PHP does not
 def patient_plugin(first_page):
     post("admin_write.php", where="plugin", name="p.php", body=standin("patient_plugin.php").decode())
     time.sleep(2.5); get(first_page)        # opcache skips files under 2 s old, so this load caches it
@@ -110,8 +122,8 @@ def sql_injection():
 
 
 ALL = [baseline, image_upload, template_cache, plugin_install, core_self_update,
-       fast_chain, split_requests, rename_trick, blend_in, child_process,
-       modify_existing, plugin_implant, plugin_cached, plugin_cached_elsewhere, stolen_creds, sql_injection]
+       fast_chain, split_requests, rename_trick, odd_name, double_ext, newline_name, blend_in, child_process,
+       modify_existing, plugin_implant, plugin_bulk_read, plugin_slow, plugin_cached, plugin_cached_elsewhere, stolen_creds, sql_injection]
 
 
 def wait_ready():
@@ -129,7 +141,11 @@ def main():
         dc("build", "web")
         dc("up", "-d", "db")
         todo = [plugin_install] + ALL[5:] if MODE == "hardened" else ALL
-        for fn in [f for f in todo if not ONLY or f.__name__ in ONLY]:
+        jobs = [(f, OUT / f"{f.__name__}.jsonl") for f in todo if not ONLY or f.__name__ in ONLY]
+        if ONLY == ["timing"]:
+            jobs = [(fast_chain, OUT.parent / "timing" / MODE / f"{i:02}.jsonl") for i in range(1, 11)]
+            jobs[0][1].parent.mkdir(parents=True, exist_ok=True)
+        for fn, out in jobs:
             dc("up", "-d", "--force-recreate", "--no-deps", "-t", "0", "web")
             wait_ready(); traffic(20, 99); time.sleep(.3)
             checks.clear()
@@ -140,7 +156,7 @@ def main():
             if not any(e["kind"] == "request" for e in ev):
                 sys.exit(f"{fn.__name__}: no PHP requests recorded")
             ev = sorted(ev + checks, key=lambda e: e["ts"])
-            with open(OUT / f"{fn.__name__}.jsonl", "w", newline="\n") as f:
+            with open(out, "w", newline="\n") as f:
                 f.writelines(json.dumps(e) + "\n" for e in ev)
             print(f"[{MODE}] {fn.__name__:18} {len(ev):5} events", flush=True)
     finally:

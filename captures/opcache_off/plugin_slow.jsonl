@@ -1,0 +1,11 @@
+{"ts": 1798065284.34669, "kind": "request", "pid": 22, "script": "/var/www/html/admin_write.php"}
+{"ts": 1798065284.349756, "kind": "read", "pid": 22, "path": "/var/www/html/admin_write.php"}
+{"ts": 1798065284.351072, "kind": "write", "pid": 22, "path": "/var/www/html/plugins/x.php"}
+{"ts": 1798065284.367439, "kind": "request", "pid": 21, "script": "/var/www/html/index.php"}
+{"ts": 1798065284.369216, "kind": "read", "pid": 21, "path": "/var/www/html/index.php"}
+{"ts": 1798065284.371247, "kind": "read", "pid": 21, "path": "/var/www/html/lib.php"}
+{"ts": 1798065284.371744, "kind": "read", "pid": 21, "path": "/var/www/html/config.php"}
+{"ts": 1798065284.376674, "kind": "db_socket", "pid": 21, "client": "172.23.0.3:55384"}
+{"ts": 1798065284.388, "kind": "db_query", "client": "172.23.0.3:55384", "user": "shop", "sql": "SELECT id, name, price FROM products WHERE id = 1"}
+{"ts": 1798065284.38979, "kind": "read", "pid": 21, "path": "/var/www/html/plugins/x.php"}
+{"ts": 1798065409.395, "kind": "db_query", "client": "172.23.0.3:55384", "user": "shop", "sql": "SELECT * FROM customers"}

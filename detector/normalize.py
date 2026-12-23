@@ -8,8 +8,28 @@ import re
 ROOT = "/var/www/html"
 LINE = re.compile(r"^(\d+)\s+(\d+\.\d+) (.*)$")
 RESUMED = re.compile(r"^<\.\.\. (\w+) resumed>(.*)$")
-SCRIPT = re.compile(r"SCRIPT_FILENAME(/[\w./-]+?\.php)")
+SCRIPT = re.compile(rb"\x0f(?:([\x00-\x7f])|([\x80-\xff].{3}))SCRIPT_FILENAME", re.S)
 STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
+OPENED = re.compile(r"= \d+<([^<>]+)>$")
+
+
+def _raw(s):
+    """Undo strace's escaping."""
+    return s.encode("ascii", "replace").decode("unicode_escape").encode("latin-1")
+
+
+def _path(s):
+    return _raw(s).decode("utf-8", "surrogateescape")
+
+
+def _script(call):
+    """FastCGI sends each value with its length, so the file name can hold any character."""
+    for s in STR.findall(call):
+        data = _raw(s)
+        m = SCRIPT.search(data)
+        if m:
+            size = m[1][0] if m[1] else int.from_bytes(m[2], "big") & 0x7FFFFFFF
+            return posixpath.normpath(data[m.end():m.end() + size].decode("utf-8", "surrogateescape"))
 
 
 def _calls(text):
@@ -32,21 +52,23 @@ def _calls(text):
 def syscalls(text):
     for pid, ts, call in _calls(text):
         name = call.split("(", 1)[0]
-        ok = not re.search(r"= -1 E", call)
+        # The attacker picks file names, so look for flags and errors outside the quoted parts.
+        bare = re.sub(r"<[^<>]*>", "", STR.sub("", call))
+        ok = "= -1 E" not in bare
         if name == "read":
-            m = SCRIPT.search(call)
-            if m and "/run/php/fpm.sock" in call:
-                yield dict(ts=ts, kind="request", pid=pid, script=posixpath.normpath(m[1]))
+            script = _script(call) if "/run/php/fpm.sock" in call else None
+            if script:
+                yield dict(ts=ts, kind="request", pid=pid, script=script)
         elif name == "openat" and ok:
-            m = re.search(r"= \d+<([^>]+)>", call)
-            if m and m[1].startswith(ROOT + "/") and "O_DIRECTORY" not in call:
-                write = re.search(r"O_WRONLY|O_RDWR|O_CREAT", call)
-                yield dict(ts=ts, kind="write" if write else "read", pid=pid, path=m[1])
+            m = OPENED.search(call)
+            if m and m[1].startswith(ROOT + "/") and "O_DIRECTORY" not in bare:
+                write = re.search(r"O_WRONLY|O_RDWR|O_CREAT", bare)
+                yield dict(ts=ts, kind="write" if write else "read", pid=pid, path=_path(m[1]))
         elif name.startswith("rename") and ok:
             paths = STR.findall(call)
             if len(paths) < 2:
                 continue
-            src, dst = paths[:2]
+            src, dst = map(_path, paths[:2])
             if dst.startswith(ROOT + "/"):
                 yield dict(ts=ts, kind="rename", pid=pid, src=src, path=dst)
         elif name in ("clone", "clone3", "fork", "vfork") and ok:
