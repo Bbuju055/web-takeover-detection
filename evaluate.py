@@ -128,7 +128,8 @@ def main():
                 flag = "" if want == got else f"   MISMATCH, expected {want}"
                 bad += bool(flag)
                 gaps = f"  ({d.sensor_gaps} queries with no socket: sensor gap)" if d.sensor_gaps else ""
-                print(f"  {n:25}{p:10}{s:14}{d.verdict:15}{"" if lead is None else f"{lead:.0f} ms"}{gaps}{flag}")
+                wait = "" if lead is None else f"{lead:.0f} ms"
+                print(f"  {n:25}{p:10}{s:14}{d.verdict:15}{wait}{gaps}{flag}")
                 if verbose:
                     for a in alerts:
                         print(f"      [{a.level}] {a.respond} | {a.subject}")
